@@ -4,7 +4,27 @@ from io import StringIO
 import unittest
 from unittest.mock import patch
 
-from garden_advice import main
+from garden_advice import get_advice, main
+
+
+class AdviceTests(unittest.TestCase):
+    """Check the advice independently of the terminal prompts."""
+
+    def test_all_combinations(self):
+        """Check that each pair gives the right tips in the right order."""
+        seasons = {
+            "spring": "last local frost",
+            "summer": "shade",
+            "autumn": "mulch",
+            "winter": "covers",
+        }
+        plants = {"flower": "blooms", "vegetable": "pests"}
+        for season, seasonal_tip in seasons.items():
+            for plant, plant_tip in plants.items():
+                with self.subTest(season=season, plant=plant):
+                    first, second = get_advice(season, plant).splitlines()
+                    self.assertIn(seasonal_tip, first)
+                    self.assertIn(plant_tip, second)
 
 
 class GardenPromptTests(unittest.TestCase):
@@ -30,6 +50,13 @@ class GardenPromptTests(unittest.TestCase):
             "Protect your plants from frost with covers.",
             "Keep an eye out for pests!",
         ])
+
+    def test_new_seasons_at_prompt(self):
+        """Accept spring and autumn without asking for another answer."""
+        for season in ("spring", "autumn"):
+            with self.subTest(season=season):
+                lines = self.run_session([season, "flower"])
+                self.assertEqual(lines, get_advice(season, "flower").splitlines())
 
     def test_retry_invalid_choices(self):
         """Retry each invalid answer without losing the previous valid one."""

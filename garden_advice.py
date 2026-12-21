@@ -1,31 +1,34 @@
-# Hardcoded values for the season and plant type
-season = "summer"  # TODO: Replace with input() to allow user interaction.
-plant_type = "flower"  # TODO: Replace with input() to allow user interaction.
+"""Give gardening advice for a chosen season and plant type."""
 
-# Variable to hold gardening advice
-advice = ""
 
-# Determine advice based on the season
-if season == "summer":
-    advice += "Water your plants regularly and provide some shade.\n"
-elif season == "winter":
-    advice += "Protect your plants from frost with covers.\n"
-else:
-    advice += "No advice for this season.\n"
+def ask_choice(prompt, choices):
+    """Repeat the question until the answer matches a listed choice."""
+    options = ", ".join(choices)
+    while True:
+        answer = input(f"{prompt} ({options}): ").strip().lower()
+        if answer in choices:
+            return answer
+        print(f"Please choose one of the following: {options}.")
 
-# Determine advice based on the plant type
-if plant_type == "flower":
-    advice += "Use fertiliser to encourage blooms."
-elif plant_type == "vegetable":
-    advice += "Keep an eye out for pests!"
-else:
-    advice += "No advice for this type of plant."
 
-# Print the generated advice
-print(advice)
+def main():
+    """Ask about the garden and print both tips."""
+    season = ask_choice("Season", ("summer", "winter"))
+    plant_type = ask_choice("Plant type", ("flower", "vegetable"))
 
-# TODO: Examples of possible features to add:
-# - Add detailed comments explaining each block of code.
-# - Refactor the code into functions for better readability and modularity.
-# - Store advice in a dictionary for multiple plants and seasons.
-# - Recommend plants based on the entered season.
+    if season == "summer":
+        print("Water your plants regularly and provide some shade.")
+    else:
+        print("Protect your plants from frost with covers.")
+
+    if plant_type == "flower":
+        print("Use fertiliser to encourage blooms.")
+    else:
+        print("Keep an eye out for pests!")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (EOFError, KeyboardInterrupt):
+        print("\nGoodbye.")
